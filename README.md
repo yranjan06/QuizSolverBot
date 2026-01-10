@@ -8,6 +8,15 @@ It can scrape websites, download files, execute Python code for analysis, and su
 The system uses LangGraph and LangChain for orchestration, Gemini 2.5 Flash for reasoning, and FastAPI as the serving layer.
 
 ---
+### How it Works
+
+FastAPI receives a quiz URL via a POST request.
+A LangGraph-based agent reads and understands the quiz instructions.
+The agent autonomously chooses tools to scrape data, download files, generate and run Python code, install dependencies, and submit answers.
+If the response includes another quiz URL, the agent continues the loop.
+The agent terminates automatically when no further quiz URL is provided.
+
+---
 
 ### How to Run
 
@@ -40,11 +49,3 @@ curl -X POST http://localhost:7860/solve \
     "url": "https://tds-llm-analysis.s-anand.net/demo"
   }'
 
----
-How it Works
-
-FastAPI receives a quiz URL via a POST request.
-A LangGraph-based agent reads and understands the quiz instructions.
-The agent autonomously chooses tools to scrape data, download files, generate and run Python code, install dependencies, and submit answers.
-If the response includes another quiz URL, the agent continues the loop.
-The agent terminates automatically when no further quiz URL is provided.
