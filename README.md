@@ -20,18 +20,17 @@ EMAIL=your.email@example.com
 SECRET=your_secret
 GOOGLE_API_KEY=your_gemini_api_key
 
-2. Install Dependencies and Start Server
+
+#### 2. Install Dependencies and Start Server
 
 pip install uv
 uv sync
 uv run playwright install chromium
 uv run main.py
 
-The server will start at:
 
-http://0.0.0.0:7860
+#### 3. Trigger the Agent
 
-3. Trigger the Agent
 
 curl -X POST http://localhost:7860/solve \
   -H "Content-Type: application/json" \
@@ -42,22 +41,11 @@ curl -X POST http://localhost:7860/solve \
   }'
 
 
----
 
-How it Works
+#### How it Works
 
-1. FastAPI receives a quiz URL via a POST request.
-
-
-2. A LangGraph-based agent reads and understands the quiz instructions.
-
-
-3. The agent autonomously chooses tools to scrape data, download files, generate and run Python code, install dependencies, and submit answers.
-
-
-4. If the response includes another quiz URL, the agent continues the loop.
-
-
-5. The agent terminates automatically when no further quiz URL is provided.
-
-
+FastAPI receives a quiz URL via a POST request.
+A LangGraph-based agent reads and understands the quiz instructions.
+The agent autonomously chooses tools to scrape data, download files, generate and run Python code, install dependencies, and submit answers.
+If the response includes another quiz URL, the agent continues the loop.
+The agent terminates automatically when no further quiz URL is provided.
