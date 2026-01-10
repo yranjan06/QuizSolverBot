@@ -41,8 +41,7 @@ curl -X POST http://localhost:7860/solve \
   }'
 
 ---
-
-#### How it Works
+How it Works
 
 FastAPI receives a quiz URL via a POST request.
 A LangGraph-based agent reads and understands the quiz instructions.
