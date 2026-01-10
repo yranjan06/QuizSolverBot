@@ -40,7 +40,7 @@ curl -X POST http://localhost:7860/solve \
     "url": "https://tds-llm-analysis.s-anand.net/demo"
   }'
 
-
+---
 
 #### How it Works
 
