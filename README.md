@@ -28,19 +28,19 @@ Create a `.env` file in the project root:
 EMAIL=your.email@example.com
 SECRET=your_secret
 GOOGLE_API_KEY=your_gemini_api_key
-
+```
 
 #### 2. Install Dependencies and Start Server
-
+```
 pip install uv
 uv sync
 uv run playwright install chromium
 uv run main.py
-
+```
 
 #### 3. Trigger the Agent
 
-
+```
 curl -X POST http://localhost:7860/solve \
   -H "Content-Type: application/json" \
   -d '{
@@ -48,4 +48,4 @@ curl -X POST http://localhost:7860/solve \
     "secret": "your_secret",
     "url": "https://tds-llm-analysis.s-anand.net/demo"
   }'
-
+```
